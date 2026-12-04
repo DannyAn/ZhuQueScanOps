@@ -1,0 +1,6 @@
+{
+  "name": "SecGuard Governance",
+  "description": "Enterprise C/C++ static security governance platform for secguard-clang across 50+ repositories, featuring version matrices, false-positive fingerprint inheritance, DTS ticketing, and Git change pre-check scheduling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
