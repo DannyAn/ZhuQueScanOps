@@ -5,9 +5,7 @@ import com.zhuque.secguard.shared.domain.DomainException;
 import com.zhuque.secguard.shared.security.AuthenticatedPrincipal;
 import com.zhuque.secguard.shared.security.GovernanceRole;
 import com.zhuque.secguard.shared.security.SsoProviderPort;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.http.MediaType;
-import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
@@ -22,8 +20,7 @@ import java.util.function.Function;
  * Default Enterprise SSO Adapter supporting standard OIDC/OAuth2 Authorization Code Flow
  * and API-Gateway Trusted Headers. Override by registering your own SsoProviderPort bean.
  */
-@Component
-@ConditionalOnMissingBean(SsoProviderPort.class)
+
 public class DefaultOidcSsoAdapter implements SsoProviderPort {
 
     private final SsoProperties props;

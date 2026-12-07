@@ -1,0 +1,48 @@
+name: zhuquescanops
+
+services:
+  mysql:
+    image: mysql:8.0
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: secguard_governance
+      MYSQL_USER: secguard
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secguard_dev_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-secguard_root_pass}
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-secguard_root_pass}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      DB_URL: jdbc:mysql://mysql:3306/secguard_governance?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: secguard
+      DB_PASSWORD: ${DB_PASSWORD:-secguard_dev_pass}
+      SECGUARD_MASTER_KEY: ${SECGUARD_MASTER_KEY:-change-this-32byte-master-key-0000}
+      SECGUARD_SESSION_SECRET: ${SECGUARD_SESSION_SECRET:-change-me-session-secret}
+      SECGUARD_WORKER_TOKEN: ${SECGUARD_WORKER_TOKEN:-}
+      SECGUARD_SSO_ENABLED: ${SECGUARD_SSO_ENABLED:-false}
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+
+volumes:
+  mysqldata: {}

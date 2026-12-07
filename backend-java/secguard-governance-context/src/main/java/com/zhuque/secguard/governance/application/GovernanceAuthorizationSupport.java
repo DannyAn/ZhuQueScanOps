@@ -8,6 +8,7 @@ import com.zhuque.secguard.shared.security.AuthenticatedPrincipal;
 import com.zhuque.secguard.shared.security.GovernanceRole;
 import com.zhuque.secguard.shared.security.OwnerIdentityMatcher;
 import com.zhuque.secguard.shared.security.UserContextHolder;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class GovernanceAuthorizationSupport {
     private final AuditLogPort auditLogPort;
 
     public GovernanceAuthorizationSupport(
-            RepoAssetQueryPort repoAssetQueryPort,
+            @Lazy RepoAssetQueryPort repoAssetQueryPort,
             AuditLogPort auditLogPort
     ) {
         this.repoAssetQueryPort = repoAssetQueryPort;
