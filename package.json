@@ -9,7 +9,13 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "env:check": "bash scripts/check-env.sh",
+    "dev:backend": "bash scripts/dev-backend.sh",
+    "dev:frontend": "bash scripts/dev-frontend.sh",
+    "dev:all": "bash scripts/dev-all.sh",
+    "dev:stop": "bash scripts/stop.sh",
+    "make-release": "bash scripts/make-release.sh"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
